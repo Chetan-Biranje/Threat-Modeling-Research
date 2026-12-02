@@ -1,6 +1,7 @@
 """New AI-assisted offline synthetic regression example; not recovered research evidence."""
 import unittest
 
+
 def uncovered_threats(threats, controls):
     return sorted(t["id"] for t in threats if not any(
         c.get("threat_id") == t["id"] and c.get("tested") is True

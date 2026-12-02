@@ -1,6 +1,7 @@
 """Synthetic cloud access and tenant isolation policy, not a cloud provider emulator."""
 import unittest
 
+
 def permits(request, grants):
     keys = ("principal", "tenant", "resource", "action")
     if any(not isinstance(request.get(k), str) or not request[k] for k in keys):
@@ -9,7 +10,7 @@ def permits(request, grants):
 
 class CloudAccessTests(unittest.TestCase):
     def setUp(self):
-        self.req = dict(principal="demo-user", tenant="A", resource="bucket-demo", action="read")
+        self.req = {"principal": "demo-user", "tenant": "A", "resource": "bucket-demo", "action": "read"}
         self.grant = dict(self.req, enabled=True)
     def test_exact(self):
         self.assertTrue(permits(self.req, [self.grant]))
